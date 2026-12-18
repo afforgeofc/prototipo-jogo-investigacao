@@ -73,7 +73,7 @@ test('o foco fica no botão depois de o usar (lupas, suspeitos, acusação)', as
   await expect(page.locator('#sus [data-s=nuno]')).toBeFocused();
   await page.locator('#talk .qs button').first().focus();
   await page.keyboard.press('Enter');
-  await expect(page.locator('#talk')).toBeFocused();
+  await expect(page.locator('#talk .qs button:not([disabled])').first()).toBeFocused();
   await page.locator('#nav [data-go=acusar]').click();
   await page.locator('#ps [data-as=helena]').focus();
   await page.keyboard.press('Enter');

@@ -30,7 +30,7 @@
 </header>
 
 <main id="main" tabindex="-1">
-<div class="obj" id="obj" hidden><span class="oi">Objetivo</span><span id="objt"></span><button class="pri" id="objb"></button></div>
+<div class="obj" id="obj" hidden><span class="oi">Objetivo</span><span id="objt"></span><button class="sec" id="hint">Dica do Duarte</button><button class="pri" id="objb"></button><p class="hint" id="hintt" role="status" hidden></p></div>
 <!-- 1. MENU -->
 <section id="menu">
   <div class="hero">
@@ -47,6 +47,7 @@
         <button class="sec" id="cont" hidden>Continuar investigação</button>
         <button class="sec" data-go="ajuda">Como jogar</button>
       </div>
+      <p class="repo"><a href="https://github.com/afforgeofc/prototipo-jogo-investigacao" rel="noopener noreferrer">Ver o código no GitHub</a></p>
     </div>
   </div>
 </section>
@@ -80,12 +81,14 @@
       <button class="pri" id="start">Abrir processo</button>
     </div>
     <div class="folder locked">
+      <div class="photo"><img src="img/escritorio.jpg" alt="" width="1600" height="900" loading="lazy"></div>
       <span class="stamp grey">Bloqueado</span>
       <h3>A carta sem remetente</h3>
       <p>Um empresário recebe ameaças escritas à máquina. Resolve o primeiro caso para desbloquear.</p>
       <p class="lock"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="3" y="8" width="12" height="9" rx="2" fill="#2a1a10"/><path d="M6 8V5a3 3 0 016 0v3" stroke="#2a1a10" stroke-width="2" fill="none"/></svg>Médio</p>
     </div>
     <div class="folder locked">
+      <div class="photo"><img src="img/sala.jpg" alt="" width="1600" height="900" loading="lazy"></div>
       <span class="stamp grey">Em breve</span>
       <h3>O último comboio</h3>
       <p>Um passageiro desaparece entre duas estações da linha de Sintra.</p>
@@ -164,7 +167,7 @@
 <!-- 7. RESULTADO -->
 <section id="fim"><div id="res"></div></section>
 </main>
-<footer class="foot">Caso Fechado · protótipo para teste de usabilidade, UFCD 10786 Prototipagem para a Web. Caso e personagens fictícios. O progresso fica guardado só neste navegador.</footer>
+<footer class="foot">Caso Fechado · protótipo para teste de usabilidade, UFCD 10786 Prototipagem para a Web. Caso e personagens fictícios. O progresso fica guardado só neste navegador. <a href="https://github.com/afforgeofc/prototipo-jogo-investigacao" rel="noopener noreferrer">Código no GitHub</a></footer>
 <div class="toast" id="toast" role="status"></div>
 <div class="sr-only" id="sr" aria-live="polite"></div>
 <div class="modal" id="modal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mt"><h3 id="mt">Confirmar acusação?</h3><p id="mtx"></p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="pri" id="yes">Sim, acusar</button><button class="sec" id="no">Rever provas</button></div></div></div>

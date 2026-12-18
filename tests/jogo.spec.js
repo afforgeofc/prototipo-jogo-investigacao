@@ -65,13 +65,13 @@ test('final perfeito: Tomás com as pegadas de gesso', async ({ page }) => {
   await recolherPistas(page);
   await expect(page.locator('#nb')).toHaveText('4');
   await interrogarTodos(page);
-  await expect(page.locator('#nb')).toHaveText('11');
+  await expect(page.locator('#nb')).toHaveText('14');
   await page.locator('#nav [data-go=caderno]').click();
-  await expect(page.locator('#cork .pin')).toHaveCount(11);
+  await expect(page.locator('#cork .pin')).toHaveCount(14);
   await acusar(page, 'tomas', 'chao');
   await expect(page.locator('.head')).toHaveText('Restaurador detido pelo roubo da Dama de Prata');
   await expect(page.locator('.score')).toContainText('Detetive lendário(a)');
-  await expect(page.locator('.score')).toContainText('7/7');
+  await expect(page.locator('.score')).toContainText('10/10');
   expect(erros).toEqual([]);
 });
 
@@ -133,4 +133,45 @@ test('interromper a máquina de escrever não deixa texto cortado', async ({ pag
   await page.locator('#nav [data-go=cena]').click();
   await expect(page.locator('#cd')).toHaveText(/rachou.*sala de segurança\.$/);
   await expect(page.locator('#cd')).not.toHaveClass(/caret/);
+});
+
+test('cada suspeito tem a sua voz e o Tomás revela o motivo', async ({ page }) => {
+  await abrirCaso(page);
+  await page.locator('#nav [data-go=interro]').click();
+  await page.locator('#sus [data-s=nuno]').click();
+  await expect(page.locator('#say')).toContainText('mãos a tremer');
+  await page.locator('#nav [data-go=cena]').click();
+  await page.getByRole('button', { name: 'Examinar: Câmara desligada' }).click();
+  await expect(page.locator('#det .th')).toContainText('rotina do guarda');
+  await page.locator('#nav [data-go=interro]').click();
+  await page.locator('#sus [data-s=nuno]').click();
+  await page.getByRole('button', { name: /Quem desligou a câmara/ }).click();
+  await page.locator('#sus [data-s=tomas]').click();
+  await page.getByRole('button', { name: /viu-o sair pelas traseiras/ }).click();
+  await page.getByRole('button', { name: /Porque voltou mesmo/ }).click();
+  await expect(page.locator('#say')).toContainText('Tenho dívidas');
+});
+
+test('a dica do Duarte aponta para a pista que falta e conta no resultado', async ({ page }) => {
+  await abrirCaso(page);
+  await page.getByRole('button', { name: 'Dica do Duarte' }).click();
+  await expect(page.locator('#hintt')).toContainText('holofote');
+  await page.getByRole('button', { name: 'Examinar: Vitrine aberta' }).click();
+  await expect(page.locator('#hintt')).toContainText('leitores de cartão');
+  await page.getByRole('button', { name: 'Dica do Duarte' }).click();
+  await page.locator('#nav [data-go=acusar]').click();
+  await expect(page.locator('#hintt')).toBeHidden();
+  await page.locator('#ps [data-as=tomas]').click();
+  await page.locator('#pp [data-ap=vitrine]').click();
+  await page.getByRole('button', { name: 'Confirmar acusação' }).click();
+  await page.getByRole('button', { name: 'Sim, acusar' }).click();
+  await expect(page.locator('.score')).toContainText('2dicas pedidas');
+  await expect(page.locator('.epi')).toContainText('Duarte');
+});
+
+test('link do repositório GitHub no menu e no rodapé', async ({ page }) => {
+  await page.goto('/');
+  const repo = 'https://github.com/afforgeofc/prototipo-jogo-investigacao';
+  await expect(page.getByRole('link', { name: 'Ver o código no GitHub' })).toHaveAttribute('href', repo);
+  await expect(page.getByRole('link', { name: 'Código no GitHub', exact: true })).toHaveAttribute('href', repo);
 });
