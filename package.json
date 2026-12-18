@@ -1,0 +1,31 @@
+{
+  "name": "prototipo-jogo-investigacao",
+  "version": "1.0.0",
+  "description": "Caso Fechado: jogo de investigação (MVP)",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "playwright test --trace off",
+    "serve": "python3 -m http.server 4173 --directory site"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/afforgeofc/prototipo-jogo-investigacao.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/afforgeofc/prototipo-jogo-investigacao/issues"
+  },
+  "homepage": "https://github.com/afforgeofc/prototipo-jogo-investigacao#readme",
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/special-elite": "^5.3.1",
+    "@fontsource/unifrakturmaguntia": "^5.3.1",
+    "@playwright/test": "^1.63.0"
+  },
+  "private": true
+}
