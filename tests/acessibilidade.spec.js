@@ -58,3 +58,37 @@ test('dá para jogar só com o teclado', async ({ page }) => {
   await page.keyboard.press('Enter');
   await expect(page.locator('#pc')).toHaveText('1');
 });
+
+test('o foco fica no botão depois de o usar (lupas, suspeitos, acusação)', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Novo jogo' }).click();
+  await page.getByRole('button', { name: 'Abrir processo' }).click();
+  await page.getByRole('button', { name: 'Ir para a cena do crime' }).click();
+  await page.locator('[data-c=vitrine]').focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('[data-c=vitrine]')).toBeFocused();
+  await page.locator('#nav [data-go=interro]').click();
+  await page.locator('#sus [data-s=nuno]').focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#sus [data-s=nuno]')).toBeFocused();
+  await page.locator('#talk .qs button').first().focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#talk')).toBeFocused();
+  await page.locator('#nav [data-go=acusar]').click();
+  await page.locator('#ps [data-as=helena]').focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#ps [data-as=helena]')).toBeFocused();
+  await page.locator('#pp [data-ap=vitrine]').focus();
+  await page.keyboard.press(' ');
+  await expect(page.locator('#pp [data-ap=vitrine]')).toBeFocused();
+});
+
+test('o leitor de ecrã recebe a pista inteira de uma só vez', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Novo jogo' }).click();
+  await page.getByRole('button', { name: 'Abrir processo' }).click();
+  await page.getByRole('button', { name: 'Ir para a cena do crime' }).click();
+  await page.locator('[data-c=chao]').click();
+  await expect(page.locator('#sr')).toHaveText(/^Pó de gesso fresco.*até à porta\.$/);
+  expect(await page.locator('#det[aria-live], #talk[aria-live]').count()).toBe(0);
+});

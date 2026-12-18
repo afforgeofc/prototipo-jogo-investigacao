@@ -124,3 +124,13 @@ test('perguntas novas só aparecem depois da pista certa', async ({ page }) => {
   await page.locator('#nav [data-go=interro]').click();
   await expect(page.locator('#talk .qs button')).toHaveCount(2);
 });
+
+test('interromper a máquina de escrever não deixa texto cortado', async ({ page }) => {
+  await abrirCaso(page);
+  await page.getByRole('button', { name: 'Examinar: Vitrine aberta' }).click();
+  await page.locator('#nav [data-go=interro]').click();
+  await page.locator('#sus [data-s=helena]').click();
+  await page.locator('#nav [data-go=cena]').click();
+  await expect(page.locator('#cd')).toHaveText(/rachou.*sala de segurança\.$/);
+  await expect(page.locator('#cd')).not.toHaveClass(/caret/);
+});

@@ -84,11 +84,15 @@ function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clear
 function has(k){return S.clues.includes(k)||S.says.some(s=>s.k===k)}
 function bump(){const b=$('nb');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
 let tyT=null;
+let tyEl=null,tyTxt='';
+function say(txt){const s=$('sr');s.textContent='';setTimeout(()=>{s.textContent=txt},50)}
+function finishType(){clearInterval(tyT);if(tyEl){tyEl.textContent=tyTxt;tyEl.classList.remove('caret')}tyEl=null}
+/* efeito de máquina de escrever: o texto completo é anunciado uma vez ao leitor de ecrã */
 function type(el,txt,done){
- clearInterval(tyT);el.classList.add('caret');
+ finishType();say(txt);el.classList.add('caret');
  if(RM){el.textContent=txt;el.classList.remove('caret');done&&done();return}
- let i=0;el.textContent='';
- tyT=setInterval(()=>{i+=2;el.textContent=txt.slice(0,i);if(i>=txt.length){clearInterval(tyT);el.classList.remove('caret');done&&done()}},18);
+ tyEl=el;tyTxt=txt;let i=0;el.textContent='';
+ tyT=setInterval(()=>{i+=2;el.textContent=txt.slice(0,i);if(i>=txt.length){finishType();done&&done()}},18);
 }
 function go(v,focus){
  if(!VIEWS.includes(v))v='menu';
@@ -103,7 +107,17 @@ function go(v,focus){
  render();scrollTo(0,0);save();
  if(focus){const h=document.querySelector('#'+v+' h1, #'+v+' h2');const t=h||$('main');if(h)h.tabIndex=-1;t.focus({preventScroll:true})}
 }
+/* os botões são recriados em cada render: devolver o foco ao botão equivalente */
+const KEYS=['c','s','q','as','ap'];
 function render(){
+ const a=document.activeElement,k=a&&a.dataset&&KEYS.find(x=>a.dataset[x]!==undefined),v=k&&a.dataset[k];
+ draw();
+ if(!k||document.activeElement!==document.body)return;
+ let t=document.querySelector(`[data-${k}="${CSS.escape(v)}"]`);
+ if(!t||t.disabled)t=k==='q'?document.querySelector('#talk .qs button:not([disabled])')||$('talk'):null;
+ if(t){if(t.id==='talk')t.tabIndex=-1;t.focus({preventScroll:true})}
+}
+function draw(){
  $('nb').textContent=S.clues.length+S.says.length;
  $('pc').textContent=S.clues.length;
  $('prog').innerHTML=Object.keys(CLUES).map(k=>`<i class="${S.clues.includes(k)?'on':''}"></i>`).join('');
@@ -169,8 +183,8 @@ document.addEventListener('click',e=>{
  if(b.dataset.go)return go(b.dataset.go,true);
  if(b.id==='cont')return go(S.last||'cena',true);
  if(b.id==='start'){S={view:'brief',clues:[],says:[],sel:null,acS:null,acP:null,done:null,started:true};return go('brief',true)}
- if(b.id==='skip'){clearInterval(tyT);$('btxt').textContent=BRIEF;$('btxt').classList.remove('caret');return}
- if(b.id==='tocena'){clearInterval(tyT);return go('cena',true)}
+ if(b.id==='skip'){finishType();return}
+ if(b.id==='tocena'){finishType();return go('cena',true)}
  if(b.id==='again'){S={view:'casos',clues:[],says:[],sel:null,done:null};return go('casos',true)}
  if(b.dataset.c){const k=b.dataset.c,c=CLUES[k];
    $('det').innerHTML=`<div class="clue"><svg viewBox="0 0 300 120" aria-hidden="true">${c.art}</svg><h3>${c.t}</h3><p id="cd"></p></div>`;

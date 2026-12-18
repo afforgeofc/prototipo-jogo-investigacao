@@ -127,7 +127,7 @@
       <div id="hots"></div>
       <div class="coach" id="coach">Toca nas lupas a piscar para examinar</div>
     </div>
-    <div class="panel" id="det" aria-live="polite">
+    <div class="panel" id="det">
       <h3>Examinar</h3>
       <p class="mut">Escolhe uma lupa na cena. A pista aparece aqui e fica presa no quadro.</p>
     </div>
@@ -139,7 +139,7 @@
   <h2>Sala de interrogatório</h2>
   <p class="mut">Escolhe um suspeito. Perguntas novas aparecem quando encontras pistas.</p>
   <div class="sus" id="sus"></div>
-  <div class="panel" id="talk" aria-live="polite"><p class="mut">Nenhum suspeito na sala.</p></div>
+  <div class="panel" id="talk"><p class="mut">Nenhum suspeito na sala.</p></div>
 </section>
 
 <!-- 5. QUADRO -->
@@ -166,6 +166,7 @@
 </main>
 <footer class="foot">Caso Fechado · protótipo para teste de usabilidade, UFCD 10786 Prototipagem para a Web. Caso e personagens fictícios. O progresso fica guardado só neste navegador.</footer>
 <div class="toast" id="toast" role="status"></div>
+<div class="sr-only" id="sr" aria-live="polite"></div>
 <div class="modal" id="modal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mt"><h3 id="mt">Confirmar acusação?</h3><p id="mtx"></p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="pri" id="yes">Sim, acusar</button><button class="sec" id="no">Rever provas</button></div></div></div>
 
 </body>
