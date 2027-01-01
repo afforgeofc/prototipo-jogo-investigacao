@@ -24,7 +24,7 @@
     "@axe-core/playwright": "^4.14.1",
     "@fontsource/inter": "^5.3.2",
     "@fontsource/special-elite": "^5.3.1",
-    "@fontsource/unifrakturmaguntia": "^5.3.1",
+    "@fontsource/unifrakturmaguntia": "^6.0.0",
     "@playwright/test": "^1.63.0"
   },
   "private": true
